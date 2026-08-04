@@ -13,7 +13,7 @@ def home():
     </head>
     <body style="font-family: Arial; max-width: 700px; margin: 40px auto;">
 
-        <h1>🛡️ Suspicious Upload Analyzer</h1>
+        <h1> Suspicious Upload Analyzer</h1>
 
         <p>Upload a file for a basic security analysis.</p>
 
@@ -48,7 +48,7 @@ def upload():
 
     dangerous_extensions = ['.exe', '.bat', '.scr', '.msi']
 
-    verdict = "✅ Likely Safe"
+    verdict = " Likely Safe"
 
     reasons = []
 
@@ -58,7 +58,7 @@ def upload():
 
         if filename.endswith(ext):
 
-            verdict = "❌ Dangerous File"
+            verdict = " Dangerous File"
 
             risk_score += 50
 
@@ -70,9 +70,9 @@ def upload():
 
         risk_score += 20
 
-        if verdict != "❌ Dangerous File":
+        if verdict != " Dangerous File":
 
-            verdict = "⚠️ Suspicious File"
+            verdict = " Suspicious File"
 
     if filename.endswith(".jpg") or filename.endswith(".jpeg"):
 
@@ -82,21 +82,21 @@ def upload():
 
             risk_score += 30
 
-            if verdict == "✅ Likely Safe":
+            if verdict == " Likely Safe":
 
-                verdict = "⚠️ Suspicious File"
+                verdict = " Suspicious File"
     
     if not reasons:
             reasons.append("No suspicious indicators detected.")
 
     if risk_score >= 50:
-        risk_level = "🔴 High Risk"
+        risk_level = " High Risk"
 
     elif risk_score >= 20:
-        risk_level = "🟡 Medium Risk"
+        risk_level = " Medium Risk"
 
     else:
-        risk_level = "🟢 Low Risk"   
+        risk_level = " Low Risk"   
 
     return f"""
     <h2>{verdict}</h2>
